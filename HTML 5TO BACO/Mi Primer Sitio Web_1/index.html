@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sitio Web Estefany</title>
+    <link rel="stylesheet" href="CSS/Pag7.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #252526;
+            color: #d4d4d4;
+        }
+        nav {
+            margin-bottom: 20px;
+        }
+        nav a {
+            display: inline-block;
+            padding: 10px 15px;
+            margin: 5px;
+            text-decoration: none;
+            color: #ffffff;
+            background-color: #007acc;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+        nav a:hover {
+            background-color: #005f99;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            color: #cccccc;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+            margin: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Sitio Web Estefany</h1>
+    
+    <h2>Menú de Páginas</h2>
+    <p>¡Haz clic en los enlaces para navegar a las diferentes clases!</p>
+    <nav>
+        <a href="Pàgina1.html">Página 1</a>
+        <a href="Pagina2.html">Página 2</a>
+        <a href="Pagina3.html">Página 3</a>
+        <a href="Pagina4.html">Página 4</a>
+        <a href="Pagina 5.html">Página 5</a>
+        <a href="Pagina6.html">Página 6</a>
+        <a href="Pag7.html">Página 7 (CRUD de Tareas)</a>
+    </nav>
+
+    <hr>
+    
+    <h2>Introducción</h2>
+    <p>Esta es una página web prototipo.</p>
+
+    <hr>
+    
+    <h2>Galería de Imágenes</h2>
+    <img src="IMAGENES/b41d4b17905c712294a7d5a36bbea4f0.jpg" alt="Imagen 1">
+    <img src="IMAGENES/hqdefault.jpg" alt="Imagen 2">
+    <img src="IMAGENES/15d2f6892bc5039491ffdf747e66d833.jpg" alt="Imagen 3">
+    <img src="IMAGENES/Honda-S2000-2-fast-2-furious.jpeg" alt="Imagen 4">
+    <img src="IMAGENES/d09d41d1acfd6282376f856023ad44.jpg" alt="Imagen 5">
+    <img src="IMAGENES/mk4.jpg" alt="Imagen 6">
+
+    <hr>
+
+    <h2>CRUD de Tareas</h2>
+    <p>Aquí puedes agregar y administrar tareas. Esta sección usa el código de Pag7.</p>
+    <input type="text" id="taskInput" placeholder="Nueva Tarea">
+    <button onclick="addTask()">Agregar</button>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Tarea</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody id="taskTable"></tbody>
+    </table>
+
+    <script>
+      
+        function addTask() {
+            const taskInput = document.getElementById('taskInput');
+            const taskTable = document.getElementById('taskTable');
+            const taskText = taskInput.value.trim();
+
+            if (taskText !== '') {
+                const newRow = document.createElement('tr');
+                newRow.innerHTML = `
+                    <td>${taskText}</td>
+                    <td>
+                        <button onclick="editTask(this)">Editar</button>
+                        <button onclick="deleteTask(this)">Eliminar</button>
+                    </td>
+                `;
+                taskTable.appendChild(newRow);
+                taskInput.value = ''; 
+            }
+        }
+
+        function editTask(button) {
+            const row = button.parentNode.parentNode;
+            const taskCell = row.querySelector('td');
+            const newTaskText = prompt('Editar tarea:', taskCell.textContent);
+
+            if (newTaskText !== null && newTaskText.trim() !== '') {
+                taskCell.textContent = newTaskText.trim();
+            }
+        }
+
+        function deleteTask(button) {
+            const row = button.parentNode.parentNode;
+            row.remove();
+        }
+    </script>
+</body>
+</html>
